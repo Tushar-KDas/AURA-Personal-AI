@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist-electron/
+release/
+*.log
+.env
+.env.*
+coverage/
+test-results/
+playwright-report/
+.DS_Store
+Thumbs.db
+credentials*.json
+*.sqlite
+*.pem
+*.key

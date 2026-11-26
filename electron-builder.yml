@@ -1,0 +1,39 @@
+appId: com.aura.personalai
+productName: AURA Personal AI
+copyright: Copyright © 2026 AURA Personal AI
+directories:
+  output: release
+  buildResources: assets/icons
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - assets/**/*
+  - package.json
+  - "!**/node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}"
+  - "!**/node_modules/*/{test,__tests__,tests,powered-test,example,examples}"
+  - "!**/node_modules/*.d.ts"
+  - "!**/node_modules/.bin"
+  - "!**/*.map"
+asar: true
+asarUnpack:
+  - "node_modules/sql.js/dist/sql-wasm.wasm"
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: assets/icons/aura.ico
+  artifactName: AURA-Setup-x64.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: AURA Personal AI
+  uninstallDisplayName: AURA Personal AI
+  installerIcon: assets/icons/aura.ico
+  uninstallerIcon: assets/icons/aura.ico
+  runAfterFinish: true
+electronLanguages:
+  - en-US

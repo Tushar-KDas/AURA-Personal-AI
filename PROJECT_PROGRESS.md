@@ -1,0 +1,15 @@
+# AURA Personal AI — Project Progress Log
+
+| Phase / Deliverable | Status | Evidence / Output |
+| :--- | :--- | :--- |
+| **Phase 0**: Official Gemini API & Live API doc verification (`2026-11-26`), companion artwork, Windows multi-res `.ico`/PNG icons | Done | `VERIFIED_MODEL_REGISTRY` in `src/shared/constants/models.ts`; `assets/companion/aura-{hero,avatar}.jpg`; `assets/icons/{aura.ico,aura-256.png,tray.png}` |
+| **Phase 1**: Project scaffolding (`Electron`, `React 19`, `TypeScript`, `Vite`, `Zod`, `sql.js`), zero native `node-gyp` deps | Done | `package.json`, `vite.config.ts`, `tsconfig.json`, `tsconfig.main.json`, `scripts/build-preload.mjs` |
+| **Phase 2**: Local persistence (`settings-repo`, `atomic-json`, `secret-store` with `safeStorage`, `sqlite-store` WASM, redacted `logger`) | Done | Verified in `tests/unit/storage-and-repos.test.ts` (4/4 tests) & packaged `.exe` (`encryption=true`) |
+| **Phase 3**: AI, Personality Engine, Ephemeral Live Tokens, TTS fallback, and Free-Only Policy (`$0/month` target) | Done | `src/services/ai/gemini-service.ts`, `src/services/personality/system-prompts/personality-engine.ts`; TLS verified via `net.fetch` |
+| **Phase 4**: Real-Time Voice Pipeline (16 kHz AudioWorklet PCM capture, 24 kHz WebAudio playback, Barge-In, Voice Lab auditions) | Done | `assets/pcm-capture-worklet.js`, `src/renderer/voice/live-voice-engine.ts`, `VoiceStudioPage.tsx`, `VoiceLabPage.tsx` (hardware audio test requires user API key + mic/speaker) |
+| **Phase 5**: Desktop Agent Tools, Screen Vision (default off), RSS Daily Briefing, Mobile LAN Remote (default off) | Done | `src/tools/desktop-tool-registry.ts`, `src/services/{vision,briefing,remote}/`, `tests/integration/briefing-and-remote.test.ts` (3/3), `tests/security/electron-security.test.ts` (4/4) |
+| **Phase 6**: Electron Main, Hardened Security Isolation, Preload Bridge, Tray, Shortcuts, Pointer-Draggable Floating Mascot | Done | `src/main/`, `src/preload/index.ts`, `src/renderer/mascot/MascotApp.tsx`, verified in `electron-app.e2e.mjs` |
+| **Phase 7**: Full 14-Page Reference-Matched Dark Espresso UI + Light/Warm Theme Toggle | Done | Visual inspections verified on `e2e-onboarding.png`, `e2e-overview.png`, `e2e-mascot.png`, `e2e-voice-studio.png`, `e2e-packaged-overview.png` |
+| **Phase 8**: Automated Testing (`npm test` 19/19, Electron Playwright E2E), Windows x64 NSIS Build & Clean Install/Uninstall Check | Done | `release/AURA-Setup-x64.exe` (rebuilt cleanly after Sync API upgrade); silent install/uninstall verified cleanly |
+| **Phase 9 (Mobile)**: Bidirectional Wi-Fi Sync API + Flutter Android App & APK Build (`D:\AURA-Personal-Mobile`) | Done | `flutter analyze` (`0` issues), `flutter test` (`8/8`), `release/AURA-Personal-AI.apk` (`72,952,937` bytes) |
+| **User Hardware Action**: Enter Google AI Studio key & verify live mic/speaker Bengali+English voice on PC & Android | Pending User | Guided by [VOICE_AND_HARDWARE_CHECKLIST.md](file:///D:/AURA-Personal-AI/tests/manual/VOICE_AND_HARDWARE_CHECKLIST.md) & [Mobile README](file:///D:/AURA-Personal-Mobile/README.md) |
